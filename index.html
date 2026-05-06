@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Areya B'day (⁠｡⁠•̀⁠ᴗ⁠-⁠)⁠✧</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* 🌌 landing */
+.landing-bg {
+  background: linear-gradient(to bottom, black, #0f172a, #1e1b4b);
+}
+
+/* 🌌 setelah klik */
+.night-bg {
+  background: radial-gradient(circle at top, #0f172a, #000);
+}
+
+/* ✨ shadow aesthetic (buat foto) */
+.glow {
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}
+
+/* fade scroll */
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1s;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hidden-section {
+  display: none;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 15s; 
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body class="text-white landing-bg">
+
+<!-- Audio -->
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 1. LANDING -->
+<section id="landing" class="h-screen flex items-center justify-center text-center">
+  <div>
+    <h1 class="text-2xl mb-6">Yo! Rya coba klik (⁠｡⁠•̀⁠ᴗ⁠-⁠)⁠✧</h1>
+    <button onclick="startExperience()" class="bg-white text-black px-6 py-2 rounded-xl">
+      Di sini
+    </button>
+  </div>
+</section>
+
+<!-- 2. TRANSITION -->
+<section id="transition" class="hidden-section min-h-screen flex flex-col items-center justify-center gap-6 text-center opacity-0 px-6 py-20">
+  
+  <img src="blaze.jpeg" 
+       alt="from Blaze to Ice" 
+       class="w-60 md:w-80 rounded-xl glow">
+
+  <h1 class="text-3xl font-semibold tracking-wide">
+    HAPPY BIRTHDAY!!
+  </h1>
+
+</section>
+
+<!-- 3. PESAN -->
+<section id="pesan" class="hidden-section min-h-screen px-6 py-20 space-y-10 text-justify">
+  <p class="fade">
+    Rya, udah lama yak kita be-kawan, sehat selalu loh yaa. Di era hampir perang dunia ini, kita musti banyak-banyak belajar, siapa tau tar pas beneran perang nanti kita jadi tokoh pendamai perang, hehe. <b>Semangat buat belajar Hukum di sana</b>. Tegakin hukum yang bener, ya? (⁠｡⁠•̀⁠ᴗ⁠-⁠)⁠✧
+  </p>
+
+  <p class="fade">
+    Ini aku bikin buat ucapin selamat ulang tahun dan tanda terimakasih buat waktunya selama 5 tahun terakhir, seingetku sih dimulai sejak <u>29 November 2021</u> (walau saling save-nya udah jauh lebih lama (⁠◍⁠•⁠ᴗ⁠•⁠◍⁠)), sampe sekarang. <br><br> Jirr.. udah lumayan jauh juga ya? 
+  </p>
+  <p class="fade bg-gray-500/50 p-2 rounded-xl text-sm">
+    Note: kalo masih punya bercak-bercak sisa lima tahun terakhir, bagi dunk buat arsip (⁠人⁠•͈⁠ᴗ⁠•͈⁠)..
+  </p>
+
+  <p class="fade">
+    Nah, aku gatau nih mau ngomong apa. Intinya makasih banyak karena <b>ada</b> di tahun-tahun sebelumnya. Doa dariku buat kau ya.. kayak doa orang-orang pada umumnya; <b>Jaga kesehatan, Semangat, Panjang umur</b>, gitu-gitu deh (⁠´⁠◡⁠‿⁠ゝ⁠◡⁠`⁠)
+  </p>
+
+  <p class="fade">
+    Ya.. harapan ku sih, suatu hari bisa <b>ketemu</b> trus <b>fotbar</b> deh bareng kawan yang lain uga, hehe. Ah.. bangganya aku nanti ketemu my idola（｡>‿‿<｡） 
+  </p>
+
+  <p class="fade">
+    Udahlah, itu aja. Pokoknya.. <i>HBD, Jaga kesehatan, <b>Hati-hati di negara orang (Banyak cogan soalnya, walau ku yakin kau bakal cukup setia sama Drey)</b>, Semangat kuliahnya, Kejar cita-citanya, Semoga hidupnya damai, tentram dan sejahteraa</i> ヾ(❀╹◡╹)ﾉﾞ
+  </p>
+</section>
+  
+<!-- 4. ENDING -->
+<section id="ending" class="hidden-section flex flex-col items-center justify-center text-center px-6 py-20 gap-3">
+  <h1 class="text-lg fade bg-black/40 px-6 py-3 rounded-xl">
+    Mwehehehe makasih udah baca, dan.. selamat ulang tahun Ryaa (⁠人⁠•͈⁠ᴗ⁠•͈⁠)
+  </h1>
+
+  <p class="text-sm opacity-70">Ama - Mei 2026</p>
+  
+<script>
+
+// 🎵 audio
+const bgm = document.getElementById("bgm");
+
+// ✅ flag biar scroll logic ga jalan sebelum klik
+let started = false;
+
+// 🚀 START
+function startExperience() {
+
+  started = true;
+
+  const landing = document.getElementById("landing");
+  landing.style.transition = "0.6s";
+  landing.style.opacity = "0";
+
+  setTimeout(() => {
+    landing.style.display = "none";
+  }, 600);
+
+  // buka transition dulu
+  document.getElementById("transition").classList.remove("hidden-section");
+
+  // delay dikit baru buka pesan
+  setTimeout(() => {
+    document.getElementById("pesan").classList.remove("hidden-section");
+  }, 500);
+
+  if (bgm) {
+    bgm.volume = 0.4;
+    bgm.play().catch(() => {});
+  }
+
+  document.body.classList.remove("landing-bg");
+  document.body.classList.add("night-bg");
+
+  const trans = document.getElementById("transition");
+  trans.style.transition = "1s";
+  trans.style.opacity = "1";
+
+  trans.scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// 🌊 scroll animasi + ending trigger
+const faders = document.querySelectorAll(".fade");
+
+function handleScroll() {
+
+  // ❌ jangan jalan sebelum klik
+  if (!started) return;
+
+  faders.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 50) {
+      el.classList.add("show");
+    }
+  });
+  
+  // ⛔ berhentiin musik kalau user keluar / pindah tab / minimize
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) {
+    bgm.pause();
+  }
+});
+
+// ⛔ ekstra: kalau halaman benar-benar ditutup / reload
+window.addEventListener("beforeunload", function () {
+  bgm.pause();
+});
+
+  // ✅ munculin ending kalau udah dekat bawah
+  const ending = document.getElementById("ending");
+  if (ending.classList.contains("hidden-section")) {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+      ending.classList.remove("hidden-section");
+    }
+  }
+}
+
+window.addEventListener("scroll", handleScroll);
+
+
+</script>
+
+</body>
+</html>
+  
+  
